@@ -784,6 +784,7 @@
                     "newLine": true,
                     "type": "accordion",
                     "titleAttr": "name",
+                    "titleCheckbox": "enabled",
                     "sm": 12,
                     "items": [
                         {
