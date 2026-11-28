@@ -920,6 +920,7 @@
                     "newLine": true,
                     "type": "accordion",
                     "titleAttr": "name",
+                    "titleCheckbox": "enabled",
                     "sm": 12,
                     "md": 12,
                     "lg": 12,
@@ -942,6 +943,12 @@
                             "validator": "/^([a-z]{1,})$/.test(data.name) && !['time', 'date', 'temperature', 'humidity', 'battery'].includes(data.name) && [...globalData.customApps, ...globalData.historyApps, ...globalData.expertApps].filter(app => app.name === data.name).length === 1",
                             "validatorErrorText": "Just lower case letters (a-z)",
                             "validatorNoSaveOnError": true
+                        },
+                        {
+                            "type": "checkbox",
+                            "attr": "enabled",
+                            "label": "Enabled",
+                            "default": true
                         }
                     ]
                 },

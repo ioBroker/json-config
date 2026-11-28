@@ -5,6 +5,7 @@ import {
     Accordion,
     AccordionSummary,
     AccordionDetails,
+    Checkbox,
     IconButton,
     Paper,
     Toolbar,
@@ -24,7 +25,13 @@ import {
 
 import { I18n, IconResult, IconTrash, IconUpload, type IobTheme, Utils } from '@iobroker/gui-components';
 
-import type { ConfigItemAccordion, ConfigItemAny, ConfigItemIndexed, ConfigItemPanel } from '../types';
+import type {
+    ConfigItemAccordion,
+    ConfigItemAny,
+    ConfigItemCheckbox,
+    ConfigItemIndexed,
+    ConfigItemPanel,
+} from '../types';
 import ConfigGeneric, { type ConfigGenericProps, type ConfigGenericState } from './ConfigGeneric';
 
 import ConfigPanel from './ConfigPanel';
@@ -45,6 +52,10 @@ const styles: Record<string, any> = {
     }),
     tooltip: {
         pointerEvents: 'none',
+    },
+    titleCheckbox: {
+        p: 0.5,
+        ml: -0.5,
     },
 };
 
@@ -183,7 +194,8 @@ class ConfigAccordion extends ConfigGeneric<ConfigAccordionProps, ConfigAccordio
             type: 'panel',
             items: schema.items.reduce(
                 (accumulator: Record<string, ConfigItemIndexed>, currentValue: ConfigItemIndexed) => {
-                    if (currentValue.attr) {
+                    // The item of `titleCheckbox` is shown in the header of the section instead
+                    if (currentValue.attr && currentValue.attr !== schema.titleCheckbox) {
                         accumulator[currentValue.attr] = currentValue;
                     }
                     return accumulator;
@@ -221,6 +233,24 @@ class ConfigAccordion extends ConfigGeneric<ConfigAccordionProps, ConfigAccordio
                 customComponents={this.props.customComponents}
             />
         );
+    }
+
+    /**
+     * The item of `titleCheckbox`, which is shown as a checkbox in the header of every section
+     */
+    getTitleCheckboxItem(): ConfigItemIndexed | undefined {
+        const { titleCheckbox, items } = this.props.schema;
+        return titleCheckbox ? items.find(item => item.attr === titleCheckbox) : undefined;
+    }
+
+    onTitleCheckbox(index: number, checked: boolean): void {
+        const attr = this.props.schema.titleCheckbox;
+        if (!attr) {
+            return;
+        }
+        const newValue: Record<string, any>[] = JSON.parse(JSON.stringify(this.state.value));
+        newValue[index][attr] = checked;
+        this.setState({ value: newValue }, () => this.onChangeWrapper(newValue));
     }
 
     onDelete = (index: number) => (): void => {
@@ -431,13 +461,15 @@ class ConfigAccordion extends ConfigGeneric<ConfigAccordionProps, ConfigAccordio
         input.click();
     };
 
-    renderItem(/* error, disabled, defaultValue */): JSX.Element | null {
+    renderItem(_error: unknown, disabled: boolean): JSX.Element | null {
         const { schema } = this.props;
         const { value } = this.state;
 
         if (!value) {
             return null;
         }
+
+        const checkboxItem = this.getTitleCheckboxItem();
 
         return (
             <Paper>
@@ -505,6 +537,25 @@ class ConfigAccordion extends ConfigGeneric<ConfigAccordionProps, ConfigAccordio
                             sx={Utils.getStyle(this.props.oContext.theme, styles.fullWidth, styles.accordionSummary)}
                         >
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, width: '100%' }}>
+                                {schema.titleCheckbox ? (
+                                    <Tooltip
+                                        title={checkboxItem?.label ? this.getText(checkboxItem.label) : ''}
+                                        slotProps={{ popper: { sx: styles.tooltip } }}
+                                    >
+                                        <Checkbox
+                                            size="small"
+                                            sx={styles.titleCheckbox}
+                                            checked={!!idx[schema.titleCheckbox]}
+                                            disabled={
+                                                disabled || !!(checkboxItem as ConfigItemCheckbox | undefined)?.readOnly
+                                            }
+                                            // A click on the checkbox must not expand or collapse the section
+                                            onClick={e => e.stopPropagation()}
+                                            onFocus={e => e.stopPropagation()}
+                                            onChange={e => this.onTitleCheckbox(i, e.target.checked)}
+                                        />
+                                    </Tooltip>
+                                ) : null}
                                 {schema.titleAttr && (
                                     <Typography style={styles.accordionTitle}>{idx[schema.titleAttr]}</Typography>
                                 )}

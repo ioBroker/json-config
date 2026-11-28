@@ -778,6 +778,11 @@ export interface ConfigItemAccordion extends ConfigItem {
     type: 'accordion';
     /** Title shown on the accordion */
     titleAttr?: string;
+    /**
+     * Attribute of a checkbox item of `items`, which is shown as a checkbox in the header of every section (e.g. "enabled")
+     * instead of in the section itself. Its label is the tooltip of the checkbox.
+     */
+    titleCheckbox?: string;
     /** If delete or add disabled, If noDelete is false, add, delete and move up/down should work */
     noDelete?: boolean;
     /** If the clone button should be shown. If true, the clone button will be shown. If attribute name, this name will be unique. */
