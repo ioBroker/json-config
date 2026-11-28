@@ -477,10 +477,7 @@ export default class ConfigFileSelector extends ConfigGeneric<ConfigFileSelector
 
     /** The files that the upload accepts for one pattern, e.g. `{ '*\/*': ['.onnx'] }` for `ttsVoices/*.onnx*` */
     static getAccept(pattern: string): Record<string, string[]> {
-        const last = (pattern.split('/').pop() || '')
-            .toLowerCase()
-            .replace(/.*\./, '')
-            .replace(/\*+$/, '');
+        const last = (pattern.split('/').pop() || '').toLowerCase().replace(/.*\./, '').replace(/\*+$/, '');
         if (!last) {
             return { '*/*': [] };
         }
