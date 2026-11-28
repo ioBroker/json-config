@@ -393,12 +393,14 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
                             this.props.oContext.onBackEndCommand?.(response.command);
                             return;
                         }
+                        // a result listed in `schema.result` is shown with the text of the schema only (ioBroker.admin#3766)
+                        const knownResult = !!(response?.result && this.props.schema.result?.[response.result]);
                         if (response?.reloadBrowser && this.props.schema.reloadBrowser) {
                             window.location.reload();
                         } else if (response?.openUrl && this.props.schema.openUrl) {
                             window.open(response.openUrl, response.window || this.props.schema.window || '_blank');
-                        } else if (response?.result && this.props.schema.result?.[response.result]) {
-                            let text = this.getText(this.props.schema.result[response.result]);
+                        } else if (knownResult) {
+                            let text = this.getText(this.props.schema.result![response.result!]);
                             response.args?.forEach((arg: string) => (text = text.replace('%s', arg)));
                             window.alert(text);
                         }
@@ -413,9 +415,14 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
                                 300,
                             );
                         } else if (response?.result) {
-                            window.alert(
-                                typeof response.result === 'object' ? JSON.stringify(response.result) : response.result,
-                            );
+                            if (!knownResult) {
+                                // like an error, a result that is a key of i18n is translated
+                                window.alert(
+                                    typeof response.result === 'object'
+                                        ? JSON.stringify(response.result)
+                                        : I18n.t(String(response.result)),
+                                );
+                            }
                         } else if (response?.copyDialog) {
                             this.setState({ _copyDialog: response.copyDialog });
                         }

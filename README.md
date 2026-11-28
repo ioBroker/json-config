@@ -697,8 +697,8 @@ Button that sends a request to the current instance (<https://github.com/iobroke
 | `command`       | (Default `send`)                                                                                                                                                                                                                             |
 | `jsonData`      | string - `"{\"subject1\": \"${data.subject}\", \"options1\": {\"host\": \"${data.host}\"}}"`. You can use special variables `data._origin` and `data._originIp` to send to instance the caller URL, like `http://127.0.0.1:8081/admin`.      |
 | `data`          | object - `{"subject1": 1, "data": "static"}`. You can specify jsonData or data, but not both.                                                                                                                                                |
-| `result`        | `{result1: {en: 'A'}, result2: {en: 'B'}}`                                                                                                                                                                                                   |
-| `error`         | `{error1: {en: 'E'}, error2: {en: 'E2'}}`                                                                                                                                                                                                    |
+| `result`        | `{result1: {en: 'A'}, result2: {en: 'B'}}`. If the instance answers `{result: 'result1'}`, the text of `result1` is shown. A text can be a key of the i18n files of the adapter. Any other result is shown as it is, translated if it is a key of i18n. |
+| `error`         | `{error1: {en: 'E'}, error2: {en: 'E2'}}`. The same as `result` for the answer `{error: 'error1'}`.                                                                                                                                   |
 | `variant`       | `contained`, `outlined` or nothing. Variant of button.                                                                                                                                                                                       |
 | `openUrl`       | if true - open URL in new tab, if response contains attribute `openUrl`, like `{"openUrl": "http://1.2.3.4:80/aaa", "window": "_blank", "saveConfig": true}`. If `saveConfig` is true, the user will be requested to save the configuration. |
 | `reloadBrowser` | if true - reload the current browser window, if response contains attribute `reloadBrowser`, like `{"reloadBrowser": true}`.                                                                                                                 |
@@ -2195,6 +2195,7 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 ## Changelog
 ### **WORK IN PROGRESS**
 - (@GermanBluefox) `fileSelector`: `pattern` accepts several patterns separated by `|` and the new option `multipleUpload` allows uploading several files at once (#209)
+- (@GermanBluefox) Fixed: `sendTo` showed the key of a result listed in `result` in a second alert; a result that is not listed is translated like an error (ioBroker.admin#3766)
 
 ### 10.1.25 (2026-11-24)
 - (@GermanBluefox) Updated `@iobroker/gui-components` to 10.4.9: the folder buttons of the object browser do not open or close on hover anymore
