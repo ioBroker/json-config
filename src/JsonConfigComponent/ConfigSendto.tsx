@@ -1,8 +1,8 @@
 import React, { type JSX } from 'react';
 
-import { Button, CircularProgress } from '@mui/material';
+import { Button, CircularProgress, IconButton } from '@mui/material';
 
-import { Warning as IconWarning, Error as IconError, Info as IconInfo } from '@mui/icons-material';
+import { Warning as IconWarning, Error as IconError, Info as IconInfo, Close as IconClose } from '@mui/icons-material';
 
 import { DialogConfirm, DialogError, DialogMessage, I18n, IconCopyToClipboard, copy } from '@iobroker/gui-components';
 
@@ -148,6 +148,8 @@ interface ConfigSendToState extends ConfigGenericState {
     } | null;
     hostname: string;
     running?: boolean;
+    /** The sound of the last answer, played under the button, and the result text that came with it */
+    _audio: { src: string; text: string } | null;
 }
 
 export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, ConfigSendToState> {
@@ -210,6 +212,51 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
         return null;
     }
 
+    /** The player for the sound of the last answer: it starts by itself and can be played again, paused or closed */
+    renderAudio(): JSX.Element | null {
+        if (!this.state._audio) {
+            return null;
+        }
+        const dark = this.props.oContext.themeType === 'dark';
+        return (
+            <div
+                style={{
+                    marginTop: 8,
+                    padding: '8px 4px 8px 8px',
+                    borderRadius: 8,
+                    background: dark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.04)',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 4,
+                }}
+            >
+                <div style={{ flexGrow: 1, minWidth: 0 }}>
+                    <audio
+                        // a new answer is a new sound, also if the URL is the same
+                        key={this.state._audio.src}
+                        src={this.state._audio.src}
+                        controls
+                        autoPlay
+                        // the controls of the browser follow the theme
+                        style={{ width: '100%', display: 'block', colorScheme: dark ? 'dark' : 'light' }}
+                    />
+                    {this.state._audio.text ? (
+                        <div style={{ marginTop: 6, whiteSpace: 'pre-wrap', fontSize: 13, opacity: 0.8 }}>
+                            {this.state._audio.text}
+                        </div>
+                    ) : null}
+                </div>
+                <IconButton
+                    size="small"
+                    title={I18n.t('jc_Close')}
+                    onClick={() => this.setState({ _audio: null })}
+                >
+                    <IconClose fontSize="small" />
+                </IconButton>
+            </div>
+        );
+    }
+
     renderMessageDialog(): JSX.Element | null {
         if (this.state._message) {
             return (
@@ -262,7 +309,8 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
 
     async _onClick(): Promise<void> {
         this.props.oContext.onCommandRunning(true);
-        this.setState({ running: true });
+        // the sound of the last answer stops, the next answer may bring a new one
+        this.setState({ running: true, _audio: null });
 
         const _origin = `${window.location.protocol}//${window.location.host}${window.location.pathname.replace(/\/index\.html$/, '')}`;
         const _originIp = `${window.location.protocol}//${this.state.hostname.split(':').length > 3 ? `[${this.state.hostname}]` : this.state.hostname}${window.location.pathname.replace(/\/index\.html$/, '')}`;
@@ -338,6 +386,8 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
                     reloadBrowser?: boolean;
                     openUrl?: string;
                     window?: string;
+                    /** URL or data URL (`data:audio/mpeg;base64,...`) of a sound to play under the button */
+                    audio?: string;
                     result?: string;
                     native?: Record<string, any>;
                     saveConfig?: boolean;
@@ -395,7 +445,22 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
                         }
                         // a result listed in `schema.result` is shown with the text of the schema only (ioBroker.admin#3766)
                         const knownResult = !!(response?.result && this.props.schema.result?.[response.result]);
-                        if (response?.reloadBrowser && this.props.schema.reloadBrowser) {
+                        const audio = typeof response?.audio === 'string' ? response.audio : '';
+                        if (audio) {
+                            // The sound is played under the button and the result is shown with it, not in an alert.
+                            // An adapter may send `openUrl` too, for the versions of admin without the player
+                            let text = '';
+                            if (knownResult) {
+                                text = this.getText(this.props.schema.result![response.result!]);
+                                response.args?.forEach((arg: string) => (text = text.replace('%s', arg)));
+                            } else if (response?.result) {
+                                text =
+                                    typeof response.result === 'object'
+                                        ? JSON.stringify(response.result)
+                                        : I18n.t(String(response.result));
+                            }
+                            this.setState({ _audio: { src: audio, text } });
+                        } else if (response?.reloadBrowser && this.props.schema.reloadBrowser) {
                             window.location.reload();
                         } else if (response?.openUrl && this.props.schema.openUrl) {
                             window.open(response.openUrl, response.window || this.props.schema.window || '_blank');
@@ -415,7 +480,7 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
                                 300,
                             );
                         } else if (response?.result) {
-                            if (!knownResult) {
+                            if (!knownResult && !audio) {
                                 // like an error, a result that is a key of i18n is translated
                                 window.alert(
                                     typeof response.result === 'object'
@@ -517,6 +582,7 @@ export default class ConfigSendto extends ConfigGeneric<ConfigSendToProps, Confi
                     ) : null}
                     {this.getText(this.props.schema.label, this.props.schema.noTranslation)}
                 </Button>
+                {this.renderAudio()}
                 {this.renderErrorDialog()}
                 {this.renderMessageDialog()}
                 {this.renderCopyDialog()}

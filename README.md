@@ -712,6 +712,8 @@ Button that sends a request to the current instance (<https://github.com/iobroke
 | `instance`      | Instance where to send the request to (e.g. `"admin.0"`). Overrides `oContext.instance`. If not defined, the request is sent to the current adapter instance. You can use `${data.number}` pattern in the text.                              |
 
 The button confirms the answer of the instance for a moment: a check mark draws itself on success, a cross on an error. A success without `result`, `openUrl` or `copyDialog` is not confirmed with an "Ok" alert anymore.
+
+If the answer contains `audio` - the URL or a data URL of a sound file, like `{"audio": "data:audio/mpeg;base64,...", "result": "Generated in 2 s"}` - the sound is played under the button with the player of the browser (pause, play again, position, volume), and `result` is shown under the player instead of in an alert. `openUrl` is not opened then, so an adapter can send it as well for older versions of admin, which ignore `audio`. The player closes with its button or with the next click on the button.
 The named icons `delete`, `refresh`, `upload` and `play` are animated: `refresh` turns, the upload arrow moves up and a ring turns around `play` while the request runs; the lid of `delete` opens on hover and stays open while the confirmation dialog is shown.
 
 ### `setState`
@@ -2194,6 +2196,7 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
+- (@GermanBluefox) `sendTo`: an answer with `audio` (URL or data URL of a sound) plays the sound under the button with a player and shows `result` under it, instead of opening a new window, e.g. for the test of a text-to-speech engine
 - (@GermanBluefox) `fileSelector`: `pattern` accepts several patterns separated by `|` and the new option `multipleUpload` allows uploading several files at once (#209)
 - (@GermanBluefox) Fixed: `sendTo` showed the key of a result listed in `result` in a second alert; a result that is not listed is translated like an error (ioBroker.admin#3766)
 
