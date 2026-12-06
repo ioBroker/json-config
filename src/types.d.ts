@@ -1330,6 +1330,13 @@ export interface ConfigItemDiskSelector extends ConfigItem {
     showHidden?: boolean;
     /** The path can only be selected in the dialog, not typed. Default: `true` if `root` is set, else `false` */
     disableEdit?: boolean;
+    /**
+     * What the adapter does with the selected path, the host decides with it what may be selected (js-controller 8.0):
+     * `read` (default) everything listed; `write` a writable folder or file outside the installation of ioBroker
+     * (except the data directories of this instance) and the folders of the operating system, e.g. for recordings,
+     * backups or temporary files; `execute` a program, e.g. ffmpeg (only these files are listed)
+     */
+    access?: 'read' | 'write' | 'execute';
 }
 
 export type ConfigItemAny =

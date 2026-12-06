@@ -1000,7 +1000,18 @@
                 "diskFolder": {
                     "type": "diskSelector",
                     "mode": "folder",
+                    "access": "write",
                     "label": "Folder for the backups",
+                    "help": "Only a writable folder outside the installation of ioBroker and of the operating system",
+                    "sm": 12,
+                    "md": 6
+                },
+                "diskProgram": {
+                    "newLine": true,
+                    "type": "diskSelector",
+                    "access": "execute",
+                    "label": "Program, e.g. ffmpeg",
+                    "help": "Only the files the user ioBroker may execute",
                     "sm": 12,
                     "md": 6
                 },

@@ -1083,7 +1083,16 @@ It is shown as a text field with a button aside that opens a dialog to browse th
 | `pattern`     | Patterns of the files to show, e.g. `*.pem` or `*.pem;*.crt` (case-insensitive). Only in the `file` mode                                                                                                                                                           |
 | `showHidden`  | Show the files and folders whose names start with a dot                                                                                                                                                                                                            |
 | `disableEdit` | The path can only be selected in the dialog, not typed. Default: `true` if `root` is set, else `false`                                                                                                                                                             |
+| `access`      | What the adapter does with the selected path, the host decides with it what may be selected (js-controller 8.0): `read` (default), `write` or `execute`, see below                                                                                                |
 | `placeholder` | Placeholder of the text field                                                                                                                                                                                                                                      |
+
+`access`:
+
+- `read` (default): everything listed can be selected, e.g. a certificate.
+- `write`: for a folder or file the adapter writes to and maybe cleans up, e.g. for recordings, backups or temporary files. It must be writable for the user ioBroker runs as, and it must not be inside the installation of ioBroker (except the data directories of this instance), the folders of the operating system (`/etc`, `/usr`, `/proc`, ..., on Windows `%SystemRoot%` and the program folders) or `~/.ssh`, and not contain one of them, e.g. `/`, `/opt` or the home directory. `/tmp`, `/mnt`, `/media` or a folder in the home directory are fine.
+- `execute`: for a program the adapter runs, e.g. ffmpeg. Only the files the user ioBroker runs as may execute are listed, none of the file storage `iobroker-data/files`.
+
+What may not be selected is greyed out with the reason; such a folder can still be opened to select a folder inside it. A typed path is not checked, and an older js-controller allows everything: the adapter must check the path itself.
 
 ```json
 {
@@ -1096,7 +1105,13 @@ It is shown as a text field with a button aside that opens a dialog to browse th
     "backupFolder": {
         "type": "diskSelector",
         "mode": "folder",
+        "access": "write",
         "label": "Folder for the backups"
+    },
+    "ffmpeg": {
+        "type": "diskSelector",
+        "access": "execute",
+        "label": "ffmpeg"
     }
 }
 ```
@@ -2196,6 +2211,9 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) `diskSelector`: the new option `access` (`read`, `write` or `execute`) tells the host what the adapter does with the path, and the dialog greys out what may not be selected for it, with the reason: e.g. no folder inside the installation of ioBroker or of the operating system to write to, only programs to execute. Needs js-controller 8.0 and `@iobroker/gui-components` with `access` of `DialogSelectDiskPath`
+
 ### 10.1.27 (2026-11-28)
 - (@GermanBluefox) `accordion`: the new option `titleCheckbox` shows a checkbox item (e.g. "enabled") in the header of every section, so it can be switched without opening the section
 
