@@ -2127,6 +2127,10 @@
                     "enum": ["file", "folder"],
                     "description": "What to select: a file (default) or a folder"
                 },
+                "access": {
+                    "enum": ["read", "write", "execute"],
+                    "description": "What the adapter does with the selected path, the host decides with it what may be selected (js-controller 8.0): 'read' (default) everything listed; 'write' a writable folder or file outside the installation of ioBroker (except the data directories of this instance) and the folders of the operating system; 'execute' a program, e.g. ffmpeg (only these files are listed)"
+                },
                 "root": {
                     "type": "string",
                     "description": "Folder on the host above which nothing can be selected. Absolute path, may start with '%DATA_DIR%' (iobroker-data), '%INSTANCE_DATA_DIR%' (iobroker-data/<adapter>.<instance>), '%IOBROKER_DIR%' (e.g. /opt/iobroker) or '%HOME%'. '%INSTANCE%' is replaced with the instance number. Default: the whole disk"

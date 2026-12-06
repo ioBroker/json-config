@@ -75,6 +75,7 @@ export default class ConfigDiskSelector extends ConfigGeneric<ConfigDiskSelector
                 pattern={this.props.schema.pattern}
                 showHidden={!!this.props.schema.showHidden}
                 instance={`${this.props.oContext.adapterName}.${instance}`}
+                access={this.props.schema.access}
                 title={this.props.schema.label ? this.getText(this.props.schema.label) : undefined}
                 onOk={path => {
                     if (path && path !== this.state.value) {

@@ -56,6 +56,7 @@
                 "backupFolder": {
                     "type": "diskSelector",
                     "mode": "folder",
+                    "access": "write",
                     "disableEdit": false,
                     "help": "Folder for the backups"
                 },
