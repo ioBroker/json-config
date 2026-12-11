@@ -1813,7 +1813,7 @@
                 "jsonData": true
             },
             "additionalProperties": false,
-            "required": ["type", "adapter"]
+            "required": ["type"]
         },
         "objectIdProps": {
             "type": "object",
