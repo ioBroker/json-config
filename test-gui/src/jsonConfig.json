@@ -420,6 +420,7 @@
                     "newLine": true,
                     "type": "objectId",
                     "label": "Any object ID",
+                    "showValue": true,
                     "sm": 12,
                     "md": 6,
                     "lg": 4
@@ -710,6 +711,8 @@
                             "type": "objectId",
                             "attr": "oid",
                             "title": "Object ID",
+                            "showValue": true,
+                            "digits": 1,
                             "width": "30%"
                         },
                         {

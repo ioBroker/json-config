@@ -5,6 +5,7 @@ import { InputLabel, FormControl, Button, TextField } from '@mui/material';
 import { DialogSelectID } from '@iobroker/gui-components';
 
 import type { ConfigItemObjectId } from '../types';
+import StateValue from './wrapper/Components/StateValue';
 import ConfigGeneric, { type ConfigGenericProps, type ConfigGenericState } from './ConfigGeneric';
 
 const styles: Record<string, React.CSSProperties> = {
@@ -88,6 +89,7 @@ export default class ConfigObjectId extends ConfigGeneric<ConfigObjectIdProps, C
         const socket = this.props.oContext.socket;
         const { schema, attr } = this.props;
         const { value, showSelectId } = this.state;
+        const help = this.renderHelp(schema.help, schema.helpLink, schema.noTranslation);
 
         return (
             <FormControl
@@ -104,7 +106,21 @@ export default class ConfigObjectId extends ConfigGeneric<ConfigObjectIdProps, C
                         disabled={disabled}
                         placeholder={this.getText(schema.placeholder)}
                         label={this.getText(schema.label)}
-                        helperText={this.renderHelp(schema.help, schema.helpLink, schema.noTranslation)}
+                        helperText={
+                            schema.showValue ? (
+                                <>
+                                    <StateValue
+                                        id={(value || '').toString().trim()}
+                                        digits={schema.digits}
+                                        oContext={this.props.oContext}
+                                        getObject={id => this.getCachedObject(id)}
+                                    />
+                                    {help}
+                                </>
+                            ) : (
+                                help
+                            )
+                        }
                         onChange={e => {
                             // Store it to have the possibility to access it in onObjectChanged
                             const value = Array.isArray(e.target.value) ? e.target.value[0] : e.target.value;

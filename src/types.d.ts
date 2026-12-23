@@ -548,6 +548,10 @@ export interface ConfigItemObjectId extends ConfigItem {
     filterFunc?: (obj: ioBroker.Object) => boolean;
     /** Special case to fill another field, when the ID is selected. Example "common.name=>name,common.color=>color(X)" - fills the field name and color with object name and colors. The color will be overwritten with the new value event when it is not empty */
     fillOnSelect?: string;
+    /** Show the live value of the selected state with its unit under the field. The value lights up green if it rises and red if it falls */
+    showValue?: boolean;
+    /** Number of decimal places of the value. Used only with `showValue` */
+    digits?: number;
 }
 
 export interface ConfigItemSlider extends ConfigItem {

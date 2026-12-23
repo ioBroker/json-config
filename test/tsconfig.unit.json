@@ -8,7 +8,8 @@
         "module": "nodenext",
         "moduleResolution": "nodenext",
         "rootDir": "..",
+        "types": ["node", "@iobroker/types"],
         "outDir": "./build-test"
     },
-    "include": ["./testEncryptedNative.ts", "./testLicenseVersion.ts", "./testDialogData.ts"]
+    "include": ["./testEncryptedNative.ts", "./testLicenseVersion.ts", "./testDialogData.ts", "./testStateValue.ts"]
 }
