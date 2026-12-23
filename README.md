@@ -2198,7 +2198,7 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 10.1.28 (2026-12-23)
 - (@GermanBluefox) Schema: `instance` no longer requires `adapter`, so `adapters` alone is valid
 - (@GermanBluefox) `objectId`: the new option `showValue` shows the live value of the selected state with its unit under the field, green if it rises and red if it falls; `digits` sets the number of decimal places
 
