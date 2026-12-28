@@ -926,14 +926,14 @@ select a credential from the central credential storage. The credentials can be 
 
 Unless `disableCreation` is set, a **➕ button** is shown next to the selector that opens a small "Add credential"
 dialog right there — similar to the admin dialog. It offers templates (with icons) filtered by `credentialType`
-(e.g. Anthropic / ChatGPT / Google Gemini for `ai`, Google Service Account for `google`, plus the generic "Login & password" and "Key" templates).
+(e.g. Anthropic / ChatGPT / Google Gemini for `ai`, plus the generic "Login & password", "Key" and "Login & private key" templates).
 The chosen template defines the form, a proposed name and the icon; the secret fields are encrypted with the
 system secret on save. The newly created credential is stored as `system.credentials.<name>` and is selected
 immediately.
 
 | Property          | Description                                                                                                          |
 |-------------------|----------------------------------------------------------------------------------------------------------------------|
-| `credentialType`  | show only credentials of this type: `email`, `cloud`, `ai`, `aws`, `azure`, `google` or `custom`. If not defined, all credentials are listed |
+| `credentialType`  | show only credentials of this type: `email`, `cloud`, `ai`, `aws`, `azure` or `custom`. If not defined, all credentials are listed |
 | `disableCreation` | if `true`, hide the ➕ button so the user can only pick an existing credential (no creation at this place)            |
 
 Example:
@@ -956,8 +956,8 @@ Every credential has one of these forms:
 - `key`: a single `key`, e.g. an API key
 - `aws`: `accessKeyId`, `secretAccessKey` and `region`
 - `azure`: `subscriptionKey` and `region`
-- `googleServiceAccount`: `clientEmail` and `privateKey`. The private key keeps its line breaks. It can be pasted
-  as it is written in the JSON key file, escaped line breaks (`\n`) are converted.
+- `privateKey`: `login` and `privateKey`, e.g. for SSH or a service account. The private key keeps its line breaks.
+  Escaped line breaks (`\n`), as in a JSON key file, are converted.
 
 In the adapter, read and decrypt the credential
 with `@iobroker/adapter-core`:
@@ -2207,7 +2207,7 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 -->
 ## Changelog
 ### **WORK IN PROGRESS**
-- (@ThomasPohl) `credential`: added the template "Google Service Account" with a masked multiline field for the private key, and the credential type `google`
+- (@ThomasPohl) `credential`: added the template "Login & private key" with a masked multiline field for the key
 
 ### 10.1.28 (2026-12-23)
 - (@GermanBluefox) Schema: `instance` no longer requires `adapter`, so `adapters` alone is valid
