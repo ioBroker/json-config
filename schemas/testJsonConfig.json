@@ -368,6 +368,11 @@
                 "certificateWithoutType": {
                     "type": "certificate"
                 },
+                "credentialGoogle": {
+                    "type": "credential",
+                    "credentialType": "google",
+                    "label": "Google Service Account"
+                },
                 "sendToReload": {
                     "type": "sendTo",
                     "command": "test",

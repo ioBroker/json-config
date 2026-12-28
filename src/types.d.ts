@@ -1140,8 +1140,8 @@ export interface ConfigItemCertificateSelect extends ConfigItem {
 
 export interface ConfigItemCredentialSelect extends ConfigItem {
     type: 'credential';
-    /** Show only credentials of this type, e.g. 'email', 'cloud', 'ai', 'aws', 'azure' or 'custom'. If not defined, all credentials are listed. */
-    credentialType?: 'email' | 'cloud' | 'ai' | 'aws' | 'azure' | 'custom';
+    /** Show only credentials of this type, e.g. 'email', 'cloud', 'ai', 'aws', 'azure', 'google' or 'custom'. If not defined, all credentials are listed. */
+    credentialType?: 'email' | 'cloud' | 'ai' | 'aws' | 'azure' | 'google' | 'custom';
     /** Do not allow creation of credentials, just selection */
     disableCreation?: boolean;
 }
