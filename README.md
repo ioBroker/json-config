@@ -2198,7 +2198,7 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 10.1.29 (2026-12-29)
 - (@GermanBluefox) Fixed: `autocompleteSendTo` showed an empty field instead of the stored value when the instance was not running
 
 ### 10.1.28 (2026-12-23)
