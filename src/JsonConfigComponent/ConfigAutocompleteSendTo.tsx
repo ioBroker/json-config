@@ -22,6 +22,9 @@ export default class ConfigAutocompleteSendTo extends ConfigGeneric<
 > {
     private initialized = false;
 
+    /** The field was shown without a running instance: only the stored value and the options of the schema */
+    private initializedOffline = false;
+
     private localContext: string | undefined;
 
     async askInstance(): Promise<void> {
@@ -116,6 +119,16 @@ export default class ConfigAutocompleteSendTo extends ConfigGeneric<
             this.reportFilterLabels(selectOptions);
             this.setState({ value: ConfigGeneric.DIFFERENT_VALUE, selectOptions, loading: false });
         } else {
+            // The value came from the list of the instance: without an entry of its own the field looks empty
+            if (
+                selectOptions.length &&
+                value !== null &&
+                value !== undefined &&
+                value !== '' &&
+                !selectOptions.find(item => item.value == value) // let "==" be and not ===
+            ) {
+                selectOptions.push({ label: value.toString(), value, noTranslation: true });
+            }
             this.reportFilterLabels(selectOptions);
             this.setState({ value, selectOptions, loading: false });
         }
@@ -155,6 +168,11 @@ export default class ConfigAutocompleteSendTo extends ConfigGeneric<
                 setTimeout(() => this.askInstance(), this.initialized ? 300 : 50);
                 this.initialized = true;
             }
+        } else if (!this.initialized && !this.initializedOffline) {
+            // Without this the state never gets the stored value, and the field looks empty.
+            // A list that the instance gave before it was stopped stays as it is.
+            this.initializedOffline = true;
+            setTimeout(() => this.askInstance(), 50);
         }
 
         let item;
