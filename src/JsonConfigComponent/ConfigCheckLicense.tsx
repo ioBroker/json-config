@@ -145,7 +145,7 @@ class ConfigCheckLicense extends ConfigGeneric<ConfigCheckLicenseProps, ConfigCh
                                         <TableCell>UUID</TableCell>
                                         <TableCell>{I18n.t('jc_ValidTill')}</TableCell>
                                         <TableCell>{I18n.t('jc_Commercial')}</TableCell>
-                                        <TableCell>ID</TableCell>
+                                        <TableCell>{I18n.t('jc_License ID')}</TableCell>
                                     </TableRow>
                                 </TableHead>
                                 <TableBody>

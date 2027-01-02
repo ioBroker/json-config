@@ -83,6 +83,7 @@
     "jc_License %s": "License %s",
     "jc_License agreement": "License agreement",
     "jc_License does not exist": "License does not exist",
+    "jc_License ID": "License ID",
     "jc_License expired on %s": "License expired on %s",
     "jc_License for other product \"%s\"": "License for other product \"%s\"",
     "jc_License is for version %s, but required version is %s": "License is for version %s, but required version is %s",

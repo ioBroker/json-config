@@ -83,6 +83,7 @@
     "jc_License %s": "Лицензия %s",
     "jc_License agreement": "Лицензионное соглашение",
     "jc_License does not exist": "Лицензия не существует",
+    "jc_License ID": "ID лицензии",
     "jc_License expired on %s": "Срок действия лицензии истек %s",
     "jc_License for other product \"%s\"": "Лицензия на другой продукт \"%s\"",
     "jc_License is for version %s, but required version is %s": "Лицензия распространяется на версию %s, но требуемая версия — %s.",

@@ -83,6 +83,7 @@
     "jc_License %s": "Licentie %s",
     "jc_License agreement": "Licentieovereenkomst",
     "jc_License does not exist": "Licentie bestaat niet",
+    "jc_License ID": "Licentie-ID",
     "jc_License expired on %s": "Licentie verlopen op %s",
     "jc_License for other product \"%s\"": "Licentie voor ander product \"%s\"",
     "jc_License is for version %s, but required version is %s": "De licentie is voor versie %s, maar de vereiste versie is %s.",

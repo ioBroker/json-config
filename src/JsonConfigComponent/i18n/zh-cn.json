@@ -83,6 +83,7 @@
     "jc_License %s": "许可证 %s",
     "jc_License agreement": "许可协议",
     "jc_License does not exist": "许可证不存在",
+    "jc_License ID": "许可证 ID",
     "jc_License expired on %s": "许可证已于 %s 过期",
     "jc_License for other product \"%s\"": "其他产品“%s”的许可证",
     "jc_License is for version %s, but required version is %s": "许可证适用于版本 %s，但所需版本为 %s。",
