@@ -83,6 +83,7 @@
     "jc_License %s": "Licencia %s",
     "jc_License agreement": "Acuerdo de licencia",
     "jc_License does not exist": "La licencia no existe",
+    "jc_License ID": "ID de licencia",
     "jc_License expired on %s": "La licencia venció el %s",
     "jc_License for other product \"%s\"": "Licencia para otro producto \"%s\"",
     "jc_License is for version %s, but required version is %s": "La licencia es para la versión %s, pero la versión requerida es %s.",

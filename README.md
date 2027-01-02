@@ -2206,6 +2206,9 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+- (@GermanBluefox) `checkLicense`: the column with the ID of the license is called "License ID" and no longer "ID", because it was taken for the serial number of the system
+
 ### 10.1.30 (2027-01-02)
 - (@ThomasPohl) `credential`: added the template "Login & private key" with a masked multiline field for the key
 
