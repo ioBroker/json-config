@@ -2541,7 +2541,7 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 
 The MIT License (MIT)
 
-Copyright (c) 2019-2026 @GermanBluefox <dogafox@gmail.com>
+Copyright (c) 2019-2027 @GermanBluefox <dogafox@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
