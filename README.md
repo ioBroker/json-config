@@ -2206,7 +2206,7 @@ The schema is used here: https://github.com/SchemaStore/schemastore/blob/6da29cd
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 10.1.30 (2027-01-02)
 - (@ThomasPohl) `credential`: added the template "Login & private key" with a masked multiline field for the key
 
 ### 10.1.29 (2026-12-29)
